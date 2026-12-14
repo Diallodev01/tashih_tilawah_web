@@ -1,0 +1,9 @@
+<h1>Créer une session</h1>
+
+<form [formGroup]="form" (ngSubmit)="valider()">
+  <label>Nom de la session <input formControlName="nom" /></label>
+  <label>Formateur <input formControlName="formateur" /></label>
+  <button type="submit" [disabled]="form.invalid">Créer</button>
+</form>
+
+<p>Sessions créées : {{ sessionService.sessions().length }}</p>
