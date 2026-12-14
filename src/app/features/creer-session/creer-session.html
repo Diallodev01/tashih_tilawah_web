@@ -1,9 +1,37 @@
-<h1>Créer une session</h1>
+<header>
+  <p class="arabe" lang="ar" dir="rtl">تصحيح التلاوة</p>
+  <h1>Créer une session</h1>
+</header>
 
-<form [formGroup]="form" (ngSubmit)="valider()">
-  <label>Nom de la session <input formControlName="nom" /></label>
-  <label>Formateur <input formControlName="formateur" /></label>
-  <button type="submit" [disabled]="form.invalid">Créer</button>
-</form>
+<main>
+  <form [formGroup]="form" (ngSubmit)="valider()">
+    <label>Nom de la session
+      <input formControlName="nom" placeholder="Révision de la Fatiha" />
+    </label>
+    <label>Formateur
+      <input formControlName="formateur" placeholder="Nom du formateur" />
+    </label>
+    <button type="submit" [disabled]="form.invalid">Créer la session</button>
+  </form>
 
-<p>Sessions créées : {{ sessionService.sessions().length }}</p>
+  <h2>Mes sessions ({{ sessionService.sessions().length }})</h2>
+  <ul>
+    @for (session of sessionService.sessions(); track session.id) {
+      <li>
+        <div>
+          <strong>{{ session.nom }}</strong>
+          <span>Avec {{ session.formateur }}</span>
+        </div>
+        <span class="badge" [attr.data-etat]="session.etat">
+          @switch (session.etat) {
+            @case ('EN_ATTENTE') { Bientôt Insha'Allah }
+            @case ('EN_COURS') { En cours }
+            @case ('TERMINE') { Terminée }
+          }
+        </span>
+      </li>
+    } @empty {
+      <li>Créez votre première session avec le formulaire.</li>
+    }
+  </ul>
+</main>

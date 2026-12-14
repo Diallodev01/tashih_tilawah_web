@@ -1,0 +1,231 @@
+:host {
+  --primary: #55745f;
+  --primary-dark: #3d5947;
+  --primary-light: #e9f0e9;
+  --background: #f7f8f5;
+  --surface: #ffffff;
+  --text: #26352b;
+  --text-muted: #879188;
+  --border: #e8ece7;
+  display: block;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", sans-serif;
+  padding: 60px 24px;
+  box-sizing: border-box;
+}
+
+header {
+  max-width: 760px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+header .arabe {
+  display: inline-block;
+  font-size: 28px;
+  color: var(--primary);
+  margin: 0 0 18px;
+  font-family: "Amiri", serif;
+  letter-spacing: 1px;
+}
+header h1 {
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 750;
+  letter-spacing: -1.2px;
+  margin: 0;
+  color: var(--text);
+}
+header h1::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 3px;
+  border-radius: 10px;
+  background: var(--primary);
+  margin: 18px auto 0;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+form {
+  background: var(--surface);
+  padding: 34px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(38, 53, 43, 0.035);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+form label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--text);
+}
+form input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 52px;
+  padding: 0 16px;
+  background: #fafbf9;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+  transition: all 0.25s ease;
+}
+form input::placeholder {
+  color: #adb5ae;
+}
+form input:hover {
+  border-color: #bdcbbf;
+}
+form input:focus {
+  background: white;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(85, 116, 95, 0.1);
+}
+form button {
+  height: 52px;
+  border: none;
+  border-radius: 11px;
+  background: var(--primary);
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+form button:hover:not(:disabled) {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(85, 116, 95, 0.2);
+}
+form button:active:not(:disabled) {
+  transform: translateY(0);
+}
+form button:disabled {
+  background: #cbd5cc;
+  cursor: not-allowed;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 48px 0 20px;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+ul li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 20px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.25s ease;
+}
+ul li:hover {
+  transform: translateY(-2px);
+  border-color: #cbd8cd;
+  box-shadow: 0 8px 20px rgba(38, 53, 43, 0.04);
+}
+ul li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+ul li strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+ul li span:not(.badge) {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+ul li:has(> div):not(:has(.badge)) {
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.badge {
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge[data-etat=EN_ATTENTE] {
+  background: #fff5df;
+  color: #a87925;
+}
+.badge[data-etat=EN_COURS] {
+  background: #e5f2e9;
+  color: #3d8051;
+}
+.badge[data-etat=TERMINE] {
+  background: #edf0f2;
+  color: #687680;
+}
+
+@media (max-width: 600px) {
+  :host {
+    padding: 40px 16px;
+  }
+  header {
+    margin-bottom: 32px;
+  }
+  header h1 {
+    font-size: 28px;
+  }
+  form {
+    padding: 23px 18px;
+    border-radius: 16px;
+  }
+  h2 {
+    font-size: 17px;
+    margin-top: 38px;
+  }
+  ul li {
+    padding: 17px 15px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  ul li .badge {
+    align-self: flex-start;
+  }
+}
+
+/*# sourceMappingURL=creer-session.css.map */
